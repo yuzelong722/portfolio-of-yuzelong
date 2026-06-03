@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>于泽龙 Yu Zelong — AI Product Manager · 2026 秋招</title>
+<meta name="description" content="于泽龙（Yu Zelong），东南大学硕士 27 届毕业生。腾讯 ADP / 快手 AIDP / 智海星河三段 AI 产品实习。聚焦 LLM 评测体系、Agent 工具调用、模型选型与编排。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- Cursor follower -->
+<div class="cursor" id="cursor"></div>
+
+<!-- 顶部滚动 5 段刻度（S8） -->
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true">
+  <span data-step="about"></span>
+  <span data-step="work"></span>
+  <span data-step="experience"></span>
+  <span data-step="writing"></span>
+  <span data-step="contact"></span>
+</div>
+
+<!-- Live Ticker（S4，初始隐藏，滚动后出现） -->
+<div class="live-ticker" id="liveTicker" aria-hidden="true">
+  <span class="live-dot"></span>
+  <span class="live-content" id="liveContent">
+    <span>Live · 现在</span>
+    <span id="liveTime">--:--</span>
+    <span>·</span>
+    <span id="liveActivity">正在 Coze 调试一条工具调用工作流</span>
+    <span>·</span>
+    <span id="liveCountdown">距离 27 届秋招 -- 天</span>
+    <span>·</span>
+    <span>本月新增 3 篇笔记</span>
+  </span>
+</div>
+
+<!-- Recruiter 个性化欢迎（S12，由 URL ?from=xxx 触发） -->
+<div class="recruiter-greet" id="recruiterGreet" aria-hidden="true">
+  <span class="caps muted" id="recruiterTag">Hey there</span>
+  <p id="recruiterMsg"></p>
+  <button class="recruiter-close" id="recruiterClose" aria-label="关闭">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M6 18L18 6"/></svg>
+  </button>
+</div>
+
+<!-- Grid overlay (G) -->
+<div class="grid-overlay" id="gridOverlay" aria-hidden="true">
+  <div class="col"></div><div class="col"></div><div class="col"></div><div class="col"></div>
+  <div class="col"></div><div class="col"></div><div class="col"></div><div class="col"></div>
+  <div class="col"></div><div class="col"></div><div class="col"></div><div class="col"></div>
+</div>
+
+<!-- ============== NAV ============== -->
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <span class="logo-mark">YZL</span>
+      <span class="logo-dot"></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#about" data-section="about">About · 关于</a>
+      <a href="#work" data-section="work">Work · 作品</a>
+      <a href="#experience" data-section="experience">Experience · 经历</a>
+      <a href="#writing" data-section="writing">Writing · 写作</a>
+      <a href="#contact" data-section="contact">Contact · 联系</a>
+    </nav>
+    <div class="nav-meta">
+      <span class="status">
+        <span class="status-dot"></span>
+        Available · 27 届秋招 · AI PM
+      </span>
+      <a href="resume.pdf" target="_blank" rel="noopener" class="resume-btn" download="于泽龙_AI产品经理_27届_2026.pdf" id="resumeNavBtn">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        简历 Resume
+      </a>
+      <button class="theme-toggle" id="themeToggle" aria-label="切换主题">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============== HERO ============== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-meta reveal">
+      <span class="line"></span>
+      <span class="caps">Portfolio · 2026 · 于泽龙 Yu Zelong</span>
+      <span class="hero-meta-note">— 这个网站本身就是一份产品作业，信息架构 / 视觉密度 / 动效克制都是判断</span>
+    </div>
+
+    <h1 class="hero-title">
+      <span class="reveal">I design <em>spaces</em>—</span>
+      <span class="reveal">physical, digital,</span>
+      <span class="reveal">and the <em>invisible</em> ones</span>
+      <span class="reveal">where data turns into <em>decisions</em>.</span>
+    </h1>
+
+    <div class="hero-bottom">
+      <div class="hero-bio reveal">
+        <p>
+          建筑学硕士在读（东南大学 · 27 届毕业生），目前在 <a href="https://cloud.tencent.com" target="_blank" rel="noopener" class="link">腾讯 CSIG · ADP 平台</a>
+          做 AI 产品经理实习，主导智能客服 Agent 健康度监控产品 0→1 设计与落地、ADP 智能体平台评测体系建设。
+          此前实习：<a href="#" class="link">快手 AIDP</a>（Agent 平台模型选型 / 工具调用兜底）、<a href="#" class="link">智海星河</a>（售前导购 Agent 0→1 MVP）。
+        </p>
+      </div>
+      <div class="hero-locale reveal">
+        <div><span class="caps muted">坐标</span> 南京 · 东南大学</div>
+        <div><span class="caps muted">在做</span> 客户健康度监控 BI 与评测体系</div>
+        <div><span class="caps muted">时间</span> <span id="clock">--:--:--</span> CST</div>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <svg width="10" height="40" viewBox="0 0 10 40"><line x1="5" y1="0" x2="5" y2="40" stroke="currentColor" stroke-width="1"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============== ABOUT ============== -->
+<section class="section" id="about">
+  <span class="section-watermark">About</span>
+  <div class="container">
+    <div class="section-head">
+      <span class="section-num">01 / 05</span>
+      <h2 class="section-title">About <span class="zh-h">关于我</span></h2>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="lead reveal">
+          一个 <em>复合型</em> 选手：建筑学训练我用系统、尺度与人流来思考；
+          现在把同一套方法搬到 AI 产品里——所谓的"建筑"是一条工作流，
+          "立面"是一个交互界面，"使用者"穿越其中。
+        </p>
+
+        <details class="elevator reveal">
+          <summary>
+            <span class="caps muted">30 秒读懂我</span>
+            <span class="elevator-arrow">↓</span>
+          </summary>
+          <div class="elevator-body">
+            <p>
+              <strong>东南大学 27 届 · AI 产品经理</strong>。三段实习（腾讯 ADP / 快手 AIDP / 智海星河）
+              贯穿一条主线：<em>把模糊的会话信息 → 变成可信任的产品决策</em>。
+            </p>
+            <p>
+              主导过<strong>客户洞察产品</strong>（V1→V3 三版本，覆盖 15 家供应商）；
+              参与过<strong>评测基建</strong>（三层指标 + 月度 1984 样本）；
+              做过<strong>模型选型 / 工具调用兜底</strong>（30+ 模型五维打标 / 成功率 65%→95%）；
+              拆过<strong>RAG 知识库</strong>（分层入库 + 切分粒度 A/B 实验）。
+            </p>
+            <p>
+              建筑学背景给我的不是画图能力，是一种「先 parti 再细部」的本能——
+              让我做 AI 产品时<em>评测先于功能 / 流线先于界面 / 系统先于点子</em>。
+            </p>
+          </div>
+        </details>
+
+        <p class="reveal">
+          目前在 <strong>腾讯 CSIG · ADP 平台</strong> 做 AI 产品经理实习，
+          主导<strong>智能客服 Agent 健康度监控产品</strong>从 0→1 的设计与落地，覆盖
+          15 家智能客服供应商、累计 ARR 约 2000 万；同时辅助完善 ADP 智能体平台的
+          <strong>三层评测指标体系</strong>（意图识别 / 召回 Top-K / 回答可用率），
+          沉淀月度 1984 条评测集。
+        </p>
+        <p class="reveal">
+          此前在快手 AIDP 平台主导<strong>模型选型与编排</strong>（30+ 模型五维打标，操作路径缩短 60%），
+          以及 Agent <strong>工具调用兜底逻辑</strong>（成功率 65% → 95%）；
+          在智海星河参与售前导购 Agent 从 0→1 MVP 搭建，主导 RAG 知识库分层入库与切分粒度 A/B 实验。
+        </p>
+
+        <!-- S10 现在最想解决的产品问题 -->
+        <blockquote class="now-thinking reveal">
+          <span class="caps muted">One thing I'm thinking about right now · 当下产品思考</span>
+          <p>
+            为什么 LLM 产品的<em>失败模式</em>比<em>成功模式</em>更值得设计？
+          </p>
+          <p class="now-thinking-body">
+            已经成功的客户对话是 90% 的同质数据；
+            <strong>失败的对话才是真正能驱动 Prompt 与流程改写的信号</strong>——
+            但目前所有 Agent 平台都没有把"失败聚类"做成一等公民。
+            如果每条评测都自带"失败原因标签"（拒识 / 召回缺失 / 答非所问 / 兜底误触发），
+            产品迭代的颗粒度会从"模型版本"变成"失败类型"，
+            这是一种<em>从根因驱动而不是从结果驱动</em>的迭代节奏。
+          </p>
+          <span class="now-thinking-meta caps muted">— 更新于 2026.06 · 这个栏目每月会换 ↻</span>
+        </blockquote>
+
+        <p class="reveal vibe-note">
+          <span class="caps muted">PS</span> 这个网站本身是我用 6 小时 vibe coding 出来的——
+          没有设计师、没有框架，只有一个人和一段段 prompt。
+          信息架构、视觉密度、动效节制，都是产品判断。
+        </p>
+      </div>
+
+      <aside class="about-side">
+        <div class="card reveal">
+          <div class="caps muted">Currently · 在做</div>
+          <ul class="ticks">
+            <li>腾讯 CSIG · ADP · AI 产品经理实习</li>
+            <li>智能客服 Agent 健康度监控（V1→V3）</li>
+            <li>ADP 评测体系 · 月度 1984 条评测集</li>
+            <li>2026 秋招（27 届）：AI 产品方向</li>
+          </ul>
+        </div>
+        <div class="card reveal">
+          <div class="caps muted">Toolkit · 工具栈</div>
+          <div class="tags">
+            <span>Coze</span><span>Dify</span><span>Langfuse</span>
+            <span>Apifox</span><span>SSE/LLM API</span>
+            <span>Vue</span><span>React</span><span>TypeScript</span>
+            <span>Python</span><span>Figma</span><span>Mermaid</span>
+            <span>Tailwind</span><span>Rhino</span><span>Grasshopper</span>
+          </div>
+        </div>
+        <div class="card reveal">
+          <div class="caps muted">Education · 教育</div>
+          <ul class="ticks">
+            <li>东南大学硕士 · 智能设计与先进建造（27 届）</li>
+            <li>山东建筑大学学士 · 建筑设计（保研推免）</li>
+            <li>GPA 3.9 / 4.0 · 专业排名前 2%</li>
+            <li>英语：CET-6 550+ · IELTS 6.5</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <!-- S5 Why-hire-me 三角图 -->
+    <div class="why-triangle reveal">
+      <div class="why-triangle-svg">
+        <svg viewBox="0 0 600 460" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="triFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="rgba(255,94,31,0.18)"/>
+              <stop offset="100%" stop-color="rgba(255,94,31,0.02)"/>
+            </linearGradient>
+          </defs>
+          <!-- 三角形 -->
+          <polygon points="300,40 540,420 60,420"
+                   fill="url(#triFill)"
+                   stroke="currentColor" stroke-width="1" stroke-opacity="0.4"/>
+          <!-- 中间 YOU 标识 -->
+          <circle cx="300" cy="280" r="36" fill="#ff5e1f" opacity="0.95"/>
+          <text x="300" y="284" text-anchor="middle" fill="#fff"
+                font-family="Instrument Serif, serif" font-style="italic" font-size="22">You</text>
+          <!-- 三个顶点的圆点 -->
+          <circle cx="300" cy="40" r="4" fill="currentColor"/>
+          <circle cx="540" cy="420" r="4" fill="currentColor"/>
+          <circle cx="60" cy="420" r="4" fill="currentColor"/>
+        </svg>
+        <div class="why-tri-label why-tri-top">
+          <span class="caps muted">建筑学训练</span>
+          <small>系统化思考 · 多方案权衡 · 空间叙事</small>
+        </div>
+        <div class="why-tri-label why-tri-left">
+          <span class="caps muted">三段 AI PM 实习</span>
+          <small>腾讯 ADP / 快手 AIDP / 智海星河</small>
+        </div>
+        <div class="why-tri-label why-tri-right">
+          <span class="caps muted">Vibe Coding</span>
+          <small>独立交付能力 · 产品 ↔ 工程闭环</small>
+        </div>
+      </div>
+      <p class="why-tri-caption">
+        <em>这个三角的中心区域，是大多数 27 届 AI PM 候选人不在的地方。</em>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============== WORK ============== -->
+<section class="section" id="work">
+  <span class="section-watermark">Work</span>
+  <div class="container">
+    <div class="section-head">
+      <span class="section-num">02 / 05</span>
+      <h2 class="section-title">Selected Work <span class="zh-h">精选作品</span></h2>
+      <div class="section-filter">
+        <button class="chip active" data-filter="all">All · 全部</button>
+        <button class="chip" data-filter="ai">AI Product</button>
+        <button class="chip" data-filter="vibe">Vibe Coding</button>
+      </div>
+    </div>
+
+    <ul class="works">
+
+      <!-- 01 Customer Insight Product (业务侧) -->
+      <li class="work" data-cat="ai" data-case="bi">
+        <div class="work-num">01</div>
+        <div class="work-main">
+          <div class="work-tag">AI Product · 腾讯 ADP · 2026.05—至今 · 主导 0→1</div>
+          <h3 class="work-title">Customer Insight Product <span class="zh">智能客服 Agent 健康度监控产品</span></h3>
+          <p class="work-desc">
+            腾讯 CSIG 云产品三部对接 15 家智能客服供应商，其 B 端客户在续费节点缺乏统一健康度监控。
+            主导该<strong>客户洞察产品</strong>从 0→1 设计与落地：定义"续费风险预警 / 用量异常归因 / 客户活跃度评估"3 大场景，
+            以及 续费率 / 转人工率 / Token 使用量 三个北极星指标。
+            产品迭代三个版本：V1 健康度监控 Skill（独立设计）→ V2 客户关系 BI 系统（与后端共建）→ V3 灯塔 DataTalk 定制看板（需求 + 业务验收）。
+          </p>
+          <div class="work-meta">
+            <span>BI · LLM 评测 · 灯塔 DataTalk</span>
+            <span>三版本迭代</span>
+          </div>
+          <div class="tech-depth"><div class="caps muted">My depth · 介入深度</div><div class="depth-row"><span>PM</span><code class="depth-bar depth-pm">██████████</code><b>10/10</b></div><div class="depth-row"><span>Eng</span><code class="depth-bar depth-eng">█████░░░░░</code><b>5/10</b></div><div class="depth-row"><span>Design</span><code class="depth-bar depth-design">██████░░░░</code><b>6/10</b></div><small class="depth-note">主导 0→1，工程共建 BI，设计自拉</small></div>
+          <div class="work-kpi">
+            <div><strong>15</strong><span>智能客服供应商覆盖</span></div>
+            <div><strong>2000 万</strong><span>累计 ARR 范围</span></div>
+            <div><strong>↓70%</strong><span>SQL 查询人力成本</span></div>
+          </div>
+          <button class="case-open" data-case="bi">查看 Case Study →</button>
+        </div>
+        <div class="work-thumb thumb-bi" aria-hidden="true">
+          <div class="bi-grid">
+            <div class="bi-card"><div class="bi-bar" style="--h:60%"></div><div class="bi-bar" style="--h:80%"></div><div class="bi-bar" style="--h:45%"></div><div class="bi-bar" style="--h:90%"></div></div>
+            <div class="bi-card bi-line"><svg viewBox="0 0 100 40" preserveAspectRatio="none"><polyline points="0,30 15,22 30,28 45,15 60,18 75,8 90,12 100,5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></div>
+            <div class="bi-card"><div class="bi-num">94.2<small>%</small></div><div class="caps muted">Health</div></div>
+            <div class="bi-card bi-dots"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+        </div>
+      </li>
+
+      <!-- 02 Eval Infrastructure (系统侧 · 与 #01 业务侧形成对照) -->
+      <li class="work" data-cat="ai" data-case="eval">
+        <div class="work-num">02</div>
+        <div class="work-main">
+          <div class="work-tag">AI Infra · 腾讯 ADP · 2026 · 共建 / 辅助</div>
+          <h3 class="work-title">Eval Infrastructure <span class="zh">智能体评测基建</span></h3>
+          <p class="work-desc">
+            #01 是 <em>业务侧</em>的产品，#02 则是支撑它（以及整个 ADP 平台）的<em>系统侧</em>基建。
+            辅助 Owner 完善评测模块：参与定义
+            <strong>"意图识别 → 知识库召回 Top-K → 回答可用率"</strong>
+            三层指标体系；基于企点真实工单沉淀月度评测集，按业务场景 + 意图标签双维度分层抽样；
+            推动评测接入"上线前回归 → 灰度对比 → 效果归因"闭环——
+            让每次工作流改动都有"客观裁判"。
+          </p>
+          <div class="work-meta">
+            <span>评测体系 · 分层抽样 · 回归基建</span>
+            <span>角色：方法论 + 抽样设计</span>
+          </div>
+          <div class="tech-depth"><div class="caps muted">My depth · 介入深度</div><div class="depth-row"><span>PM</span><code class="depth-bar depth-pm">████████░░</code><b>8/10</b></div><div class="depth-row"><span>Eng</span><code class="depth-bar depth-eng">███░░░░░░░</code><b>3/10</b></div><div class="depth-row"><span>Design</span><code class="depth-bar depth-design">██░░░░░░░░</code><b>2/10</b></div><small class="depth-note">方法论 + 抽样为主，落地由 Owner</small></div>
+          <div class="work-kpi">
+            <div><strong>1984</strong><span>月度评测样本量</span></div>
+            <div><strong>3 层</strong><span>指标体系</span></div>
+            <div><strong>事后 → 主动</strong><span>评测模式前置化</span></div>
+          </div>
+          <button class="case-open" data-case="eval">查看 Case Study →</button>
+        </div>
+        <div class="work-thumb thumb-flow" aria-hidden="true">
+          <svg viewBox="0 0 200 120" width="100%" height="100%">
+            <g fill="none" stroke="currentColor" stroke-width="1">
+              <rect x="10" y="50" width="34" height="20" rx="2"/>
+              <rect x="78" y="20" width="34" height="20" rx="2"/>
+              <rect x="78" y="50" width="34" height="20" rx="2"/>
+              <rect x="78" y="80" width="34" height="20" rx="2"/>
+              <rect x="146" y="50" width="44" height="20" rx="2"/>
+              <path d="M44,60 L78,30 M44,60 L78,60 M44,60 L78,90 M112,30 L146,60 M112,60 L146,60 M112,90 L146,60"/>
+            </g>
+            <g fill="currentColor" font-family="JetBrains Mono" font-size="6">
+              <text x="14" y="63">conv</text>
+              <text x="82" y="33">intent</text>
+              <text x="82" y="63">recall</text>
+              <text x="82" y="93">answer</text>
+              <text x="150" y="63">eval.json</text>
+            </g>
+          </svg>
+        </div>
+      </li>
+
+      <!-- 03 Kuaishou AIDP Model Selection -->
+      <li class="work" data-cat="ai" data-case="aidp">
+        <div class="work-num">03</div>
+        <div class="work-main">
+          <div class="work-tag">AI Product · 快手 AIDP · 2025.11—2026.03</div>
+          <h3 class="work-title">Model Selection & Orchestration <span class="zh">AIDP 模型选型与编排</span></h3>
+          <p class="work-desc">
+            B 端用户面对 30+ 模型选不对，工作流中"决策型节点"（意图识别 / 工具选择）
+            与"生成型节点"（话术 / 文案输出）对模型能力诉求差异极大。
+            对标 Coze / Dify / OpenAI 4o-o1 / Qwen QwQ-Plus 的<strong>"推理-生成分化"</strong>趋势，
+            梳理 30+ 模型差异，按"模型类别 / 部署方式 / 上下文长度 / 推理能力 / 单次成本"
+            <strong>五维打标</strong>，输出《分类化模型推荐方案》：决策节点匹配轻量推理模型、
+            生成节点匹配中型对话模型、复杂规划兜底重型推理模型。
+          </p>
+          <div class="work-meta">
+            <span>模型选型 · 工作流编排 · 竞品对标</span>
+            <span>2025.11—2026.03</span>
+          </div>
+          <div class="tech-depth"><div class="caps muted">My depth · 介入深度</div><div class="depth-row"><span>PM</span><code class="depth-bar depth-pm">██████████</code><b>10/10</b></div><div class="depth-row"><span>Eng</span><code class="depth-bar depth-eng">████░░░░░░</code><b>4/10</b></div><div class="depth-row"><span>Design</span><code class="depth-bar depth-design">█████░░░░░</code><b>5/10</b></div><small class="depth-note">需求 + 信息架构主，UI 设计共评</small></div>
+          <div class="work-kpi">
+            <div><strong>30+</strong><span>模型五维打标</span></div>
+            <div><strong>↓60%</strong><span>操作路径缩短</span></div>
+            <div><strong>8min→3.2min</strong><span>单用户操作时长</span></div>
+            <div><strong>1000+</strong><span>应用月均复制量</span></div>
+          </div>
+          <button class="case-open" data-case="aidp">查看 Case Study →</button>
+        </div>
+        <div class="work-thumb thumb-flow" aria-hidden="true">
+          <svg viewBox="0 0 200 120" width="100%" height="100%">
+            <g fill="none" stroke="currentColor" stroke-width="0.9">
+              <rect x="14" y="14" width="42" height="28" rx="3"/>
+              <rect x="14" y="48" width="42" height="28" rx="3"/>
+              <rect x="14" y="82" width="42" height="28" rx="3"/>
+              <rect x="86" y="48" width="48" height="28" rx="3"/>
+              <rect x="156" y="14" width="32" height="28" rx="3"/>
+              <rect x="156" y="48" width="32" height="28" rx="3"/>
+              <rect x="156" y="82" width="32" height="28" rx="3"/>
+              <path d="M56,28 L86,62 M56,62 L86,62 M56,96 L86,62 M134,62 L156,28 M134,62 L156,62 M134,62 L156,96"/>
+            </g>
+            <g fill="currentColor" font-family="JetBrains Mono" font-size="5">
+              <text x="20" y="32">decide</text>
+              <text x="20" y="66">generate</text>
+              <text x="20" y="100">plan</text>
+              <text x="92" y="66">orchestrate</text>
+              <text x="160" y="32">light</text>
+              <text x="160" y="66">mid</text>
+              <text x="160" y="100">heavy</text>
+            </g>
+          </svg>
+        </div>
+      </li>
+
+      <!-- 04 Tool Calling Fallback -->
+      <li class="work" data-cat="ai" data-case="tool">
+        <div class="work-num">04</div>
+        <div class="work-main">
+          <div class="work-tag">AI Product · 快手 AIDP · 2025—2026</div>
+          <h3 class="work-title">Tool Calling Fallback <span class="zh">Agent 工具调用兜底逻辑</span></h3>
+          <p class="work-desc">
+            AIDP 平台 Agent 工具调用成功率仅 65%，大模型 Message 变量拼接导致上下文丢失。
+            优化 Function-calling 模块：同时扫描 <code>tool_calls</code> 与 <code>content</code>
+            字段提取工具指令，优先取 <code>tool_calls</code> 合法指令并执行去重，
+            确保一轮对话仅执行一次调用，失败则走 <strong>重试 → 兜底话术 → 日志</strong> 链路；
+            同时把 message 变量拼接统一为<strong>角色拼接</strong>，构建结构化 Message 列表。
+          </p>
+          <div class="work-meta">
+            <span>Function-calling · 工具生态 · 容错</span>
+            <span>2025—2026</span>
+          </div>
+          <div class="tech-depth"><div class="caps muted">My depth · 介入深度</div><div class="depth-row"><span>PM</span><code class="depth-bar depth-pm">█████████░</code><b>9/10</b></div><div class="depth-row"><span>Eng</span><code class="depth-bar depth-eng">███████░░░</code><b>7/10</b></div><div class="depth-row"><span>Design</span><code class="depth-bar depth-design">███░░░░░░░</code><b>3/10</b></div><small class="depth-note">深入 Function-calling 实现细节</small></div>
+          <div class="work-kpi">
+            <div><strong>65% → 95%</strong><span>工具调用成功率</span></div>
+            <div><strong>↓0.1s</strong><span>智能客服回复时间</span></div>
+            <div><strong>+5.2%</strong><span>用户满意度</span></div>
+          </div>
+          <button class="case-open" data-case="tool">查看 Case Study →</button>
+        </div>
+        <div class="work-thumb thumb-andon" aria-hidden="true">
+          <div class="andon-grid">
+            <span class="lvl-1"></span><span class="lvl-2"></span><span class="lvl-1"></span><span class="lvl-3"></span>
+            <span class="lvl-1"></span><span class="lvl-1"></span><span class="lvl-2"></span><span class="lvl-1"></span>
+            <span class="lvl-2"></span><span class="lvl-3"></span><span class="lvl-1"></span><span class="lvl-1"></span>
+            <span class="lvl-1"></span><span class="lvl-1"></span><span class="lvl-1"></span><span class="lvl-2"></span>
+          </div>
+        </div>
+      </li>
+
+      <!-- 05 Zhihai RAG -->
+      <li class="work" data-cat="ai" data-case="rag">
+        <div class="work-num">05</div>
+        <div class="work-main">
+          <div class="work-tag">AI Product · 智海星河 · 2025.07—2025.10</div>
+          <h3 class="work-title">RAG Knowledge Base <span class="zh">导购 Agent 知识库设计</span></h3>
+          <p class="work-desc">
+            参与立邦、得物等品牌商家导购 Agent 从 0→1 MVP 搭建。针对"商品结构化数据 + FAQ 话术 + 品牌 SOP 长文档"
+            三类异构知识源，参与设计<strong>分层入库方案</strong>：
+            商品库走 Schema 化结构入库；FAQ 走 Question-Answer-标签三元组；
+            SOP 长文档走<strong>父子分段</strong>。主导切分粒度 A/B 实验，输出
+            《知识库切分策略选型 SOP》供品牌商家冷启动复用。
+          </p>
+          <div class="work-meta">
+            <span>RAG · 分层入库 · 混合检索 · Langfuse</span>
+            <span>2025.07—2025.10</span>
+          </div>
+          <div class="tech-depth"><div class="caps muted">My depth · 介入深度</div><div class="depth-row"><span>PM</span><code class="depth-bar depth-pm">████████░░</code><b>8/10</b></div><div class="depth-row"><span>Eng</span><code class="depth-bar depth-eng">█████░░░░░</code><b>5/10</b></div><div class="depth-row"><span>Design</span><code class="depth-bar depth-design">███░░░░░░░</code><b>3/10</b></div><small class="depth-note">主导分层入库 + A/B 实验</small></div>
+          <div class="work-kpi">
+            <div><strong>16</strong><span>大核心对话场景</span></div>
+            <div><strong>3000+</strong><span>评测集标注</span></div>
+            <div><strong>15+</strong><span>产品瓶颈识别</span></div>
+            <div><strong>+20%</strong><span>部署效率提升</span></div>
+          </div>
+          <button class="case-open" data-case="rag">查看 Case Study →</button>
+        </div>
+        <div class="work-thumb thumb-form" aria-hidden="true">
+          <div class="form-mock">
+            <div class="form-row"><label>知识源</label><div class="input">商品库 / FAQ / SOP</div></div>
+            <div class="form-row"><label>切分策略</label><div class="input">父子分段 <span class="ok">✓</span></div></div>
+            <div class="form-row"><label>检索</label><div class="input">关键词 + 语义 + Rerank</div></div>
+            <div class="form-btn">Top-1 命中率显著提升</div>
+          </div>
+        </div>
+      </li>
+
+      <!-- 06 5iDHL -->
+      <li class="work" data-cat="vibe" data-case="dhl">
+        <div class="work-num">06</div>
+        <div class="work-main">
+          <div class="work-tag">Vibe Coding · 腾讯 ADP · 2026</div>
+          <h3 class="work-title">5iDHL Rate Query <span class="zh">运费查询页 & ADP 工作流</span></h3>
+          <p class="work-desc">
+            复刻 DHL 官方 feeandtime 运费查询页交互逻辑，独立设计国家搜索、
+            邮编自动匹配城市、运费实时计算 3 大功能模块，集成 5iDHL API 完成产品交付；
+            同步搭建 4 条 ADP DHL 业务工作流，沉淀标准化模板供后续项目复用。
+          </p>
+          <div class="work-meta">
+            <span>HTML · iframe · postMessage · API</span>
+            <span>2026</span>
+          </div>
+          <div class="tech-depth"><div class="caps muted">My depth · 介入深度</div><div class="depth-row"><span>PM</span><code class="depth-bar depth-pm">██████████</code><b>10/10</b></div><div class="depth-row"><span>Eng</span><code class="depth-bar depth-eng">█████████░</code><b>9/10</b></div><div class="depth-row"><span>Design</span><code class="depth-bar depth-design">███████░░░</code><b>7/10</b></div><small class="depth-note">从需求到代码独立交付</small></div>
+          <div class="work-kpi">
+            <div><strong>3</strong><span>核心功能模块独立交付</span></div>
+            <div><strong>4</strong><span>条 ADP 工作流沉淀</span></div>
+            <div><strong>20+</strong><span>地区校验规则</span></div>
+          </div>
+          <button class="case-open" data-case="dhl">查看 Case Study →</button>
+        </div>
+        <div class="work-thumb thumb-form" aria-hidden="true">
+          <div class="form-mock">
+            <div class="form-row"><label>Origin · 起始</label><div class="input">中国香港</div></div>
+            <div class="form-row"><label>Destination · 目的地</label><div class="input">新加坡 <span class="caret">▾</span></div></div>
+            <div class="form-row"><label>Postal · 邮编</label><div class="input">038987 <span class="ok">✓</span></div></div>
+            <div class="form-btn">查询费率 Calculate</div>
+          </div>
+        </div>
+      </li>
+
+      <!-- 07 已迁出至独立的 Architecture Background 区块（Contact 上方） -->
+
+    </ul>
+  </div>
+</section>
+
+<!-- ============== EXPERIENCE TIMELINE ============== -->
+<section class="section" id="experience">
+  <span class="section-watermark">Experience</span>
+  <div class="container">
+    <div class="section-head">
+      <span class="section-num">03 / 05</span>
+      <h2 class="section-title">Experience <span class="zh-h">经历</span></h2>
+    </div>
+
+    <ol class="timeline">
+      <li class="reveal">
+        <div class="t-when">2026.05 — 至今</div>
+        <div class="t-what">
+          <h4>AI 产品经理实习生 · <span class="muted">腾讯科技 · CSIG 云产品三部 · ADP 智能体平台</span></h4>
+          <p>
+            主导<strong>智能客服 Agent 健康度监控产品</strong> 0→1 设计与落地（V1 Skill → V2 BI 系统 → V3 灯塔看板），
+            覆盖 15 家供应商、累计 ARR 约 2000 万。
+            辅助完善 ADP 智能体平台<strong>三层评测指标体系</strong>，沉淀月度 1984 条评测集。
+            独立交付 5iDHL 运费查询页 + 4 条 ADP 工作流。
+          </p>
+        </div>
+      </li>
+      <li class="reveal">
+        <div class="t-when">2025.11 — 2026.03</div>
+        <div class="t-what">
+          <h4>AI 产品经理实习生 · <span class="muted">快手科技 · AIDP 低代码 Agent 平台</span></h4>
+          <p>
+            参与平台模型选型与应用生态从 0 到 1 建设。30+ 模型五维打标，操作路径缩短 60%；
+            优化 Agent <strong>工具调用兜底逻辑</strong>，调用成功率从 65% 提升至 95%；
+            独立设计平台辅助功能（问题反馈 / 通知中心 / 新手引导），新用户留存率 +30%。
+          </p>
+        </div>
+      </li>
+      <li class="reveal">
+        <div class="t-when">2025.07 — 2025.10</div>
+        <div class="t-what">
+          <h4>Agent 产品经理实习生 · <span class="muted">智海星河 · 售前导购 Agent</span></h4>
+          <p>
+            参与立邦、得物等品牌商家导购 Agent 0→1 MVP 搭建。分析 6 款竞品，
+            提炼 30+ 项创新功能；定义 16 大核心对话场景与意图标签体系；
+            主导 RAG 知识库<strong>分层入库 + 切分粒度 A/B 实验</strong>，
+            建立 3000+ 条评测集，识别 15+ 个产品瓶颈。
+          </p>
+        </div>
+      </li>
+      <li class="reveal">
+        <div class="t-when">2024.09 — 至今</div>
+        <div class="t-what">
+          <h4>建筑学硕士 · <span class="muted">东南大学 · 智能设计与先进建造</span></h4>
+          <p>
+            研二在读，27 届毕业生。担任硕士党支部支部委员、基科研组织部部长；
+            多次获校一等奖学金。研究方向涵盖空间句法 + AI 辅助设计的交叉领域。
+          </p>
+        </div>
+      </li>
+      <li class="reveal">
+        <div class="t-when">2019.09 — 2024.06</div>
+        <div class="t-what">
+          <h4>建筑学学士 · <span class="muted">山东建筑大学 · 建筑设计（保研推免）</span></h4>
+          <p>
+            GPA 3.9 / 4.0，专业排名前 2%；荣获山东省优秀毕业设计与省优秀毕业生。
+            6 年的建筑训练给我留下"系统化思考、多方案权衡、空间叙事"三种本能——
+            它们后来直接成了我做 AI 产品的底层方法论。
+          </p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============== BUILD IN PUBLIC（S11，迭代时间轴） ============== -->
+<section class="section section-buildlog" id="buildlog">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-num">log</span>
+      <h2 class="section-title">Build in Public <span class="zh-h">这个网站的迭代史</span></h2>
+    </div>
+
+    <p class="buildlog-intro">
+      这个网站本身就是一份产品迭代练习——以下是从空白到现在的每一次决策。
+      <em>速度本身是产品手感的一部分。</em>
+    </p>
+
+    <ol class="buildlog">
+      <li><time>2026.06.02 14:30</time><span class="buildlog-tag">v1</span><span>极简黑白上线，6 个产品作品 + 建筑学背景</span></li>
+      <li><time>14:55</time><span class="buildlog-tag">v3</span><span>正文中文化（面试官友好），标题中英双语并置</span></li>
+      <li><time>15:11</time><span class="buildlog-tag">v6.1</span><span>主图替换为「泉水诗人」轴测爆炸图 + 内嵌 PDF 查看器</span></li>
+      <li><time>15:30</time><span class="buildlog-tag">v6.4</span><span>主图加博物馆展品式 caption（项目编号 + 设计金句 + 三栏元数据）</span></li>
+      <li><time>15:47</time><span class="buildlog-tag">v6.5</span><span>PDF 改右侧抽屉式上下滚动浏览（替代 iframe）</span></li>
+      <li><time>16:20</time><span class="buildlog-tag">v6.8</span><span>建筑作品集移至 Contact 上方并弱化（弱化 6 重权重）</span></li>
+      <li><time>16:34</time><span class="buildlog-tag">v7.0</span><span>面试官视角全面优化：去除 KPI 时间锚 + 加 Decision Carry-over + 30s pitch</span></li>
+      <li><time>17:05</time><span class="buildlog-tag">v8.0</span><span>"眼前一亮"12 项加分项：Self-eval / Decision Log / Live Ticker / Why-triangle / Recruiter Mode...</span></li>
+      <li class="buildlog-now"><time>now</time><span class="buildlog-tag">∞</span><span>持续迭代中——欢迎按 <kbd>?</kbd> 查看快捷键，或敲 ↑↑↓↓←→←→BA 触发彩蛋</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============== WRITING ============== -->
+<section class="section" id="writing">
+  <span class="section-watermark">Writing</span>
+  <div class="container">
+    <div class="section-head">
+      <span class="section-num">04 / 05</span>
+      <h2 class="section-title">Writing & Notes <span class="zh-h">写作 · 笔记</span></h2>
+    </div>
+
+    <ul class="notes">
+      <li class="note reveal">
+        <span class="caps muted">Note · 笔记 · 2026</span>
+        <h4>Eval 才是新一代的需求文档</h4>
+        <p>
+          为什么"先写评测集再写功能"会彻底改变 LLM 特性的拆解方式——
+          以真实业务会话数据为例，谈我自己在腾讯 ADP 的做法。
+        </p>
+      </li>
+      <li class="note reveal">
+        <span class="caps muted">Note · 笔记 · 2026</span>
+        <h4>把 Coze、Dify、OpenAI、Anthropic 的官方文档放在一起读</h4>
+        <p>
+          四种产品对同一个底层原语，做出了四套截然不同的抽象。
+          它们各自暴露了什么、隐藏了什么，背后是四种押注。
+        </p>
+      </li>
+      <li class="note reveal">
+        <span class="caps muted">RED · 小红书 · 持续更新</span>
+        <h4>建筑视觉笔记 · @并驾齐驱的屁屁</h4>
+        <p>
+          1.4k 关注的小红书账号，记录建筑作品过程图、轴测分析、空间叙事。
+          产品经理之外的另一种"视觉语言"训练场。
+          <a href="https://www.xiaohongshu.com/user/profile/615b0a830000000002024a08" target="_blank" rel="noopener" class="link">前往主页 →</a>
+        </p>
+      </li>
+      <li class="note reveal">
+        <span class="caps muted">Note · 笔记 · 2026</span>
+        <h4>Token 上限不是 bug，是约束</h4>
+        <p>
+          为什么"批量 + 循环 + 重试"是 LLM 工作流的基本节拍——
+          以及为什么这种思路本质上是把一种工程哲学翻译进 AI 产品。
+        </p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============== ARCHITECTURE BACKGROUND（弱化版，独立于 Work 区） ============== -->
+<section class="section section-arch-mini" id="architecture">
+  <div class="container">
+    <div class="arch-mini-head">
+      <span class="caps muted">Appendix · 附录 · Beyond Product</span>
+      <h2 class="arch-mini-title">
+        Architecture Background <span class="zh-h">建筑学背景</span>
+      </h2>
+      <p class="arch-mini-lead">
+        6 年建筑学训练（山东建筑大学保研 → 东南大学硕士）留给我的不是画图能力，
+        而是<strong>"系统化思考、多方案权衡、空间叙事"</strong>三种本能——
+        它们后来直接成了我做 AI 产品架构的底层方法论。下方为代表项目主图节选，
+        与求职无直接相关，仅作延伸了解。
+      </p>
+    </div>
+
+    <div class="arch-gallery arch-gallery-mini">
+      <figure class="arch-main">
+        <div class="arch-main-top">
+          <div class="arch-main-top-l">
+            <span class="caps muted">Featured · 01 / 04</span>
+            <span class="caps muted">Museum Architecture · 2022</span>
+          </div>
+          <div class="arch-main-top-r">
+            <span class="caps muted">Site · 济南</span>
+            <span class="caps muted">8,400 m²</span>
+          </div>
+        </div>
+        <img src="arch/p1_main_new.jpg" alt="泉水诗人 · 隙里隙外 — 轴测爆炸图" loading="lazy" />
+        <figcaption>
+          <div class="arch-main-name">
+            <span class="zh-title">泉水诗人 · 隙里隙外</span>
+            <span class="en-title">Spring Poet — A Museum Between the Gaps</span>
+          </div>
+          <p class="arch-main-quote">
+            "缝隙不仅带来空间上的收放，同时带来光影的变化——穿行的过程中光线变暗，
+            使人心情平静，转换心境的同时减弱视觉，提高听觉，更多地觉察水声、泉声。"
+          </p>
+          <div class="arch-main-meta">
+            <div><span class="caps muted">Concept</span> 三位诗人 → 三块体量</div>
+            <div><span class="caps muted">Stack</span> Rhino · SketchUp · Lumion</div>
+            <div><span class="caps muted">Award</span> 课程作业优秀奖</div>
+          </div>
+        </figcaption>
+      </figure>
+      <div class="arch-subs">
+        <figure>
+          <img src="arch/p2_main.jpg" alt="城北余晖 · 追贾寻根 / Community Center" loading="lazy" />
+          <figcaption><span class="caps muted">02</span> 城北余晖 · 社区活动中心</figcaption>
+        </figure>
+        <figure>
+          <img src="arch/p3_main.jpg" alt="三生融合 · 上新新生 / Urban Renewal" loading="lazy" />
+          <figcaption><span class="caps muted">03</span> 三生融合 · 城市更新</figcaption>
+        </figure>
+        <figure>
+          <img src="arch/p4_main.jpg" alt="膜下孛生 · 苍穹温室 / Foldable Landscape" loading="lazy" />
+          <figcaption><span class="caps muted">04</span> 膜下孛生 · 折叠景观</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="arch-mini-cta-row">
+      <button class="case-open" data-case="arch">设计哲学 · 文字版 →</button>
+      <button class="case-open arch-pdf-btn" data-pdf="arch/architecture-portfolio.pdf">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+        查看完整作品集 · 30 页
+        <span class="arch-pdf-arrow">→</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============== CONTACT ============== -->
+<section class="section section-contact" id="contact">
+  <span class="section-watermark">Contact</span>
+  <div class="container">
+    <div class="section-head">
+      <span class="section-num">05 / 05</span>
+      <h2 class="section-title">Contact <span class="zh-h">联系</span></h2>
+    </div>
+
+    <div class="contact-wrap">
+      <h3 class="contact-big reveal">
+        <em>Let's</em> build<br/>
+        something <em>worth</em><br/>
+        keeping.
+      </h3>
+
+      <div class="contact-side">
+        <a class="contact-link reveal" href="mailto:yzl17660107526@126.com" data-copy="yzl17660107526@126.com">
+          <span>Email · 邮箱</span><span class="contact-val">yzl17660107526@126.com</span><span class="arr">↗</span>
+        </a>
+        <a class="contact-link reveal" href="tel:+8617660107526" data-copy="17660107526">
+          <span>Phone · 电话</span><span class="contact-val">+86 176-6010-7526</span><span class="arr">↗</span>
+        </a>
+        <a class="contact-link reveal" href="resume.pdf" target="_blank" rel="noopener" download="于泽龙_AI产品经理_27届_2026.pdf">
+          <span>Resume · 简历</span><span class="contact-val">于泽龙_AI产品经理_27届_2026.pdf</span><span class="arr">↓</span>
+        </a>
+        <a class="contact-link reveal" href="#" id="wechatBtn" data-copy="yumingze722">
+          <span>WeChat · 微信</span><span class="contact-val">点击复制 → yumingze722</span><span class="arr">↗</span>
+        </a>
+        <a class="contact-link reveal" href="https://github.com/yuzelong722" target="_blank" rel="noopener">
+          <span>GitHub</span><span class="contact-val">@yuzelong722</span><span class="arr">↗</span>
+        </a>
+        <a class="contact-link reveal contact-xhs" href="https://www.xiaohongshu.com/user/profile/615b0a830000000002024a08" target="_blank" rel="noopener">
+          <span>小红书 · RED</span>
+          <span class="contact-val">
+            并驾齐驱的屁屁
+            <small>· 建筑视觉笔记 · 1.4k 粉丝</small>
+          </span>
+          <span class="arr">↗</span>
+        </a>
+      </div>
+        <a class="contact-link reveal contact-xhs" href="https://www.xiaohongshu.com/user/profile/615b0a830000000002024a08" target="_blank" rel="noopener">
+          <span>小红书 · RED</span>
+          <span class="contact-val">
+            并驾齐驱的屁屁
+            <small>· 建筑视觉笔记 · 1.4k 粉丝</small>
+          </span>
+          <span class="arr">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== ANTI-RESUME（S6 · 这个网站没告诉你的事） ============== -->
+<section class="anti-resume">
+  <div class="container">
+    <details class="anti-resume-block">
+      <summary>
+        <span class="caps muted">What this site doesn't show · 这个网站没告诉你的事</span>
+        <span class="anti-resume-arrow">↓</span>
+      </summary>
+      <div class="anti-resume-body">
+        <p class="anti-resume-intro">
+          这个网站讲了我做过什么、想过什么。但<strong>没讲</strong>的同样重要——
+          一个候选人愿意写下自己的局限，是<em>对面试官时间的尊重</em>。
+        </p>
+        <ul class="anti-resume-list">
+          <li><span class="caps">Limit 01</span> 我没做过 C 端千万 DAU 产品，B 端 / 企业产品能力 &gt; C 端</li>
+          <li><span class="caps">Limit 02</span> 我对 multi-agent 架构理解还在补课，目前更熟单 Agent + 工具链</li>
+          <li><span class="caps">Limit 03</span> 我的工程能力够 vibe coding，但完整全栈交付仍需团队</li>
+          <li><span class="caps">Limit 04</span> 没有海外经历，全英文环境 / 海外用户产品我没做过</li>
+          <li><span class="caps">Limit 05</span> 数据分析能 SQL + 看板，但更复杂的因果推断 / Causal Inference 在学</li>
+        </ul>
+        <p class="anti-resume-note">
+          如果你看到这里——<em>欢迎深聊。</em> 我比简历里更有意思。
+        </p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============== FOOTER ============== -->
+<footer class="foot">
+  <div class="container foot-inner">
+    <div>© 2026 于泽龙 Yu Zelong · Vibe-coded in <code>~6h</code> with Claude · No designer, no framework — just one prompt at a time.</div>
+    <div class="foot-meta">
+      <span><kbd>G</kbd> 网格</span>
+      <span><kbd>T</kbd> 主题</span>
+      <span><kbd>?</kbd> 快捷键</span>
+      <span><kbd>Esc</kbd> 关闭</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============== KEYBOARD HINT MODAL ============== -->
+<div class="kbd-hint" id="kbdHint" aria-hidden="true">
+  <div class="kbd-hint-bg" data-kbd-close></div>
+  <div class="kbd-hint-panel">
+    <header class="kbd-hint-head">
+      <span class="caps muted">Keyboard Shortcuts · 快捷键</span>
+      <button class="pdf-action pdf-close" data-kbd-close aria-label="关闭">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M6 18L18 6"/></svg>
+      </button>
+    </header>
+    <ul class="kbd-list">
+      <li><kbd>G</kbd> <span>切换 12 列网格 overlay</span></li>
+      <li><kbd>T</kbd> <span>切换深色 / 浅色主题</span></li>
+      <li><kbd>?</kbd> <span>显示此快捷键面板</span></li>
+      <li><kbd>Esc</kbd> <span>关闭当前抽屉 / 弹层</span></li>
+      <li><kbd>↑</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd><kbd>←</kbd><kbd>→</kbd> <span>?</span></li>
+    </ul>
+    <div class="kbd-hint-note">
+      Made with curiosity. If you're inspecting the console, send me a note: <code>yzl17660107526@126.com</code>
+    </div>
+  </div>
+</div>
+
+<!-- ============== CASE STUDY DRAWER ============== -->
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-bg" data-close></div>
+  <article class="drawer-panel" role="dialog" aria-modal="true">
+    <header class="drawer-head">
+      <span class="caps muted" id="drawerTag">Case study</span>
+      <button class="drawer-close" data-close aria-label="关闭">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M6 18L18 6"/></svg>
+      </button>
+    </header>
+    <div class="drawer-body" id="drawerBody"></div>
+  </article>
+</div>
+
+<!-- ============== ARCH PORTFOLIO DRAWER（右侧抽屉式上下滚动） ============== -->
+<div class="arch-drawer" id="archDrawer" aria-hidden="true">
+  <div class="arch-drawer-bg" data-arch-close></div>
+  <aside class="arch-drawer-panel" role="dialog" aria-modal="true">
+    <header class="arch-drawer-head">
+      <div class="arch-drawer-title">
+        <span class="caps muted">Architecture Portfolio · 建筑作品集</span>
+        <span class="arch-drawer-sub">于泽龙 / Yu Zelong · 2019—2023 · 共 30 页</span>
+      </div>
+      <div class="arch-drawer-actions">
+        <span class="arch-page-indicator" id="archPageIndicator">01 / 30</span>
+        <a class="pdf-action" href="arch/architecture-portfolio.pdf" download target="_blank" rel="noopener" title="下载 PDF">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          下载
+        </a>
+        <button class="pdf-action pdf-close" data-arch-close aria-label="关闭">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M6 18L18 6"/></svg>
+        </button>
+      </div>
+    </header>
+    <div class="arch-drawer-body" id="archDrawerBody">
+      <!-- 30 张图运行时注入 -->
+    </div>
+  </aside>
+</div>
+
+<!-- ============== RESUME DOWNLOAD MODAL（S7） ============== -->
+<div class="resume-modal" id="resumeModal" aria-hidden="true">
+  <div class="resume-modal-bg" data-resume-close></div>
+  <div class="resume-modal-panel">
+    <header class="resume-modal-head">
+      <div>
+        <span class="caps muted">Before you download</span>
+        <h3>👋 给我一点上下文，我能更好地跟进你</h3>
+      </div>
+      <button class="pdf-action pdf-close" data-resume-close aria-label="关闭">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M6 18L18 6"/></svg>
+      </button>
+    </header>
+    <form class="resume-form" id="resumeForm">
+      <div class="resume-q">
+        <label>You're hiring for · 招聘方向</label>
+        <div class="resume-options">
+          <button type="button" class="resume-opt" data-q="role" data-v="AI PM">AI PM</button>
+          <button type="button" class="resume-opt" data-q="role" data-v="AI 应用 / Agent 开发">AI 应用 / Agent 开发</button>
+          <button type="button" class="resume-opt" data-q="role" data-v="数据 / 增长 PM">数据 / 增长 PM</button>
+          <button type="button" class="resume-opt" data-q="role" data-v="other">其他</button>
+        </div>
+      </div>
+      <div class="resume-q">
+        <label>Found me via · 你从哪里看到我</label>
+        <div class="resume-options">
+          <button type="button" class="resume-opt" data-q="from" data-v="内推">内推</button>
+          <button type="button" class="resume-opt" data-q="from" data-v="牛客">牛客</button>
+          <button type="button" class="resume-opt" data-q="from" data-v="朋友推荐">朋友推荐</button>
+          <button type="button" class="resume-opt" data-q="from" data-v="其他">其他</button>
+        </div>
+      </div>
+      <div class="resume-actions">
+        <a href="resume.pdf" class="resume-skip" download="于泽龙_AI产品经理_27届_2026.pdf" target="_blank" rel="noopener" data-resume-track="skip">跳过 · Skip</a>
+        <a href="resume.pdf" class="resume-submit" download="于泽龙_AI产品经理_27届_2026.pdf" target="_blank" rel="noopener" data-resume-track="submit">
+          <span>提交 & 下载</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </a>
+      </div>
+      <p class="resume-storage caps muted" id="resumeStorageInfo">本地已收到 0 次提交（数据仅存于你的浏览器）</p>
+    </form>
+  </div>
+</div>
+
+<!-- ============== TOAST （复制成功提示） ============== -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toastText">已复制</span>
+</div>
+
+<script src="cases.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
